@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buat Daftar Akses · DataLearn</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main><h2>🛠️ Buat daftar akses mahasiswa</h2>
+<p>Alat untuk dosen atau pengelola. Semuanya diproses di browser ini saja, tidak ada yang dikirim ke mana pun.</p>
+<div class="loginbox" style="max-width:none;text-align:left"><label for="nims">Daftar NIM atau pola (satu per baris)</label>
+<textarea id="nims" rows="6">2405903040{001-150}</textarea>
+<small>Bagian yang sama ditulis biasa, bagian yang berubah ditulis <b>{awal-akhir}</b>. Contoh <b>2405903040{001-150}</b> menghasilkan 2405903040001 sampai 2405903040150. Boleh beberapa baris, dan boleh menulis NIM biasa.</small>
+<button class="btn" id="go" style="border:0;cursor:pointer">Buat isi akses.js</button>
+<p id="jml" style="font-weight:700;margin-top:10px"></p><label for="out" style="margin-top:14px">Hasil: salin lalu timpa seluruh isi file <b>js/akses.js</b></label><textarea id="out" rows="6" readonly></textarea></div>
+</main>
+<script src="js/sha.js"></script><script>
+function urai(t){const m=t.trim().match(/^(.*)\{(\d+)-(\d+)\}(.*)$/);if(!m)return t.trim()?[t.trim()]:[];
+const w=m[2].length,r=[];for(let i=+m[2];i<=+m[3]&&r.length<5000;i++)r.push(m[1]+String(i).padStart(w,'0')+m[4]);return r}
+document.getElementById('go').onclick=()=>{const n=[...new Set(document.getElementById('nims').value.split(/\n/).flatMap(urai))];
+document.getElementById('out').value='const AKSES=['+n.map(x=>'"'+kunci(x)+'"').join(',')+'];\n';document.getElementById('jml').textContent=n.length+' NIM dibuat'}
+</script></body></html>
