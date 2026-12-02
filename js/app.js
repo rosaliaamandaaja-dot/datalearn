@@ -5,7 +5,7 @@ if(!ok){document.documentElement.style.display='none';location.replace('login.ht
 function keluar(){try{localStorage.removeItem('dl-login')}catch(e){}location.href='login.html'}
 const NAV=[['beranda','🏠 Beranda'],['materi','📖 Materi'],['kasus','🧩 Contoh Kasus'],['kuis','🎯 Kuis']];
 const cur=(location.pathname.split('/').pop()||'index.html').replace('.html','');
-if(cur!=='index'){document.body.insertAdjacentHTML('afterbegin',`<header class="nav"><a class="brand" href="beranda.html">🗄️ DataLearn</a><button class="burger" aria-label="Buka menu" onclick="this.parentElement.classList.toggle('open')">☰</button><nav>${NAV.map(([h,t])=>`<a href="${h}.html" ${cur.startsWith(h)?'aria-current="page"':''}>${t}</a>`).join('')}</nav></header>`);
+if(cur!=='index'){document.body.insertAdjacentHTML('afterbegin',`<header class="nav"><a class="brand" href="beranda.html">🗄️ DataLearn</a><button class="burger" aria-label="Buka menu" onclick="this.parentElement.classList.toggle('open')">☰</button><nav>${NAV.map(([h,t])=>`<a href="${h}.html" ${cur.startsWith(h)?'aria-current="page"':''}>${t}</a>`).join('')}</nav><button class="btn alt keluar" onclick="keluar()">🚪 Keluar</button></header>`);
 document.body.insertAdjacentHTML('beforeend','<footer>Rosalia Amanda · Teknologi Informasi · Universitas Teuku Umar · 2026</footer>')}
 const $=id=>document.getElementById(id);
 const vis=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
