@@ -1,3 +1,8 @@
+/* ===== Penjaga login: hanya yang sudah masuk boleh membuka halaman ===== */
+(()=>{const h=location.pathname.split('/').pop()||'index.html';if(h==='index.html'||h==='login.html')return;let ok=false,n='';
+try{const s=JSON.parse(localStorage.getItem('dl-login')||'null');ok=s&&s.k&&Date.now()-s.t<6048e5;n=s&&s.n}catch(e){}
+if(!ok){document.documentElement.style.display='none';location.replace('login.html')}window.NIM=n})();
+function keluar(){try{localStorage.removeItem('dl-login')}catch(e){}location.href='login.html'}
 const NAV=[['beranda','🏠 Beranda'],['materi','📖 Materi'],['kasus','🧩 Contoh Kasus'],['kuis','🎯 Kuis']];
 const cur=(location.pathname.split('/').pop()||'index.html').replace('.html','');
 if(cur!=='index'){document.body.insertAdjacentHTML('afterbegin',`<header class="nav"><a class="brand" href="beranda.html">🗄️ DataLearn</a><button class="burger" aria-label="Buka menu" onclick="this.parentElement.classList.toggle('open')">☰</button><nav>${NAV.map(([h,t])=>`<a href="${h}.html" ${cur.startsWith(h)?'aria-current="page"':''}>${t}</a>`).join('')}</nav></header>`);
