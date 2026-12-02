@@ -98,3 +98,10 @@ body{background-image:radial-gradient(#d5dbff 1.3px,transparent 1.3px);backgroun
 .legenda .la{background:#e3f8f1;border-radius:50%}.legenda .lp{text-decoration:underline}
 .legenda .lc{background:#FF6B81;border-radius:50%;width:19px;height:19px}
 @media(max-width:820px){.gbr figcaption::after{content:" Geser gambar ke samping bila terpotong.";color:#5a6196}.erdbox{padding:10px}}
+.loginbox{background:#fff;color:var(--tx);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:26px;width:min(420px,100%);margin:0 auto;text-align:center}
+.loginbox h1{color:var(--ink)}.loginbox form{text-align:left;margin:14px 0}
+.loginbox label{display:block;font-weight:700;margin:10px 0 4px;color:var(--ink)}
+.loginbox input,.loginbox textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:12px}
+#pesan{color:var(--bad);font-weight:700;min-height:1.5em;margin:8px 0}
+.keluar{margin-left:auto;padding:6px 14px}
+.pembuka .loginbox p{color:var(--tx);margin-bottom:10px;font-size:1rem}.pembuka .loginbox #pesan{color:var(--bad)}
