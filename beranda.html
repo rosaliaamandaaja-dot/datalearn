@@ -1,12 +1,53 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beranda | DataLearn</title><link rel="stylesheet" href="css/style.css"></head>
-<body><main>
-<section class="hero"><span class="hero-ik">🗄️</span><h1>Halo! Mau belajar apa hari ini? 👋</h1><p>Pilih salah satu di bawah. Kalau bingung mulai dari mana, ikuti urutan 1, 2, 3. Media ini melengkapi penjelasan dosen dan praktikum.</p></section>
-<ul class="alur"><li>1️⃣ Baca materi</li><li>2️⃣ Latihan contoh kasus</li><li>3️⃣ Uji diri lewat kuis</li></ul>
-<div class="grid">
-<a class="kartu" href="materi.html"><span class="ik">📖</span><h3>Materi</h3><p>Konsep dasar, ERD, dan perintah SQL dalam potongan kecil.</p><small>3 bab · bisa dicicil</small></a>
-<a class="kartu k2" href="kasus.html"><span class="ik">🧩</span><h3>Contoh Kasus</h3><p>Ubah cerita jadi ERD, kerjakan sendiri, dan langsung cek.</p><small>3 kasus + latihan</small></a>
-<a class="kartu k3" href="kuis.html"><span class="ik">🎯</span><h3>Kuis</h3><p>Langsung tahu benar atau salah, plus penjelasannya.</p><small>10 soal · ada skor</small></a>
-</div>
-<h2 style="margin-top:26px">Kenapa belajar di sini?</h2><div class="fitur"><div><b>📱 Bisa dari HP</b><p>Cukup buka lewat browser, tanpa pasang aplikasi.</p></div><div><b>🧠 Potongan kecil</b><p>Materi dibagi per poin supaya tidak melelahkan.</p></div><div><b>⚡ Umpan balik langsung</b><p>Kuis dan latihan langsung menunjukkan benar atau salah.</p></div><div><b>🤝 Pendamping praktikum</b><p>Dipakai sebelum dan sesudah praktikum, kapan saja.</p></div></div><div class="tip">Belajarnya boleh dicicil. Progres membaca materimu tersimpan otomatis di browser ini.</div>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beranda · DataLearn TI-UTU</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#1E1B4B;background:#F5F6FF;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 5vw;background:#fff}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:20px;font-weight:800;color:#1E1B4B}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:800 16px 'Nunito',system-ui,sans-serif;color:#fff;cursor:pointer}
+nav a:hover,nav button:hover{filter:brightness(1.12)}
+.aktif{box-shadow:0 0 0 3px #C7C9F0}
+main{flex:1;display:flex;flex-direction:column;gap:28px;padding:32px 5vw 48px}
+.hero{padding:34px;border-radius:24px;background:linear-gradient(135deg,#312E81,#5B21B6);color:#fff}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,40px);line-height:1.15}
+.hero p{margin:0;font-size:18px;line-height:1.6;color:#E8E7FF}
+.kartu-wrap{display:flex;flex-wrap:wrap;gap:20px}
+.kartu{flex:1 1 260px;padding:26px;border-radius:20px;color:#fff;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+.kartu:hover{transform:translateY(-3px)}
+.kartu b{font-size:24px}
+.kartu span{font-size:16px;line-height:1.5}
+.kartu i{align-self:flex-start;margin-top:6px;padding:8px 16px;border-radius:999px;background:#fff;font-style:normal;font-weight:800;font-size:15px}
+footer{padding:20px 5vw;background:#1E1B4B;color:#C7C9F0;font-size:14px}
+</style></head>
+<body>
+<header>
+<a class="brand" href="beranda.html"><img src="logo-utu.png" alt="Logo Universitas Teuku Umar">DataLearn</a>
+<nav aria-label="Menu utama">
+<a class="aktif" href="beranda.html" style="background:#4338CA">Beranda</a>
+<a href="materi.html" style="background:#0F766E">Materi</a>
+<a href="kasus.html" style="background:#C2410C">Contoh Kasus</a>
+<a href="kuis.html" style="background:#BE185D">Kuis</a>
+<button id="keluar" style="background:#475569">Keluar</button>
+</nav>
+</header>
+<main>
+<section class="hero">
+<h1>Halo! Mau belajar apa hari ini?</h1>
+<p>Pilih menu di atas atau mulai dari salah satu kartu di bawah.</p>
+</section>
+<section class="kartu-wrap">
+<a class="kartu" href="materi.html" style="background:#0F766E"><b>Materi</b><span>Konsep dasar basis data, ERD, SQL, dan normalisasi.</span><i style="color:#0F5F58">Buka materi</i></a>
+<a class="kartu" href="kasus.html" style="background:#C2410C"><b>Contoh Kasus</b><span>Perpustakaan, Toko Online, dan Sistem Akademik.</span><i style="color:#9A3412">Mulai latihan</i></a>
+<a class="kartu" href="kuis.html" style="background:#BE185D"><b>Kuis</b><span>Uji pemahamanmu dengan penjelasan langsung.</span><i style="color:#9D174D">Kerjakan kuis</i></a>
+</section>
 </main>
-<script src="js/materi.js"></script><script src="js/erd.js"></script><script src="js/app.js"></script></body></html>
+<footer>DataLearn TI-UTU · Rosalia Amanda · Teknologi Informasi · Universitas Teuku Umar · 2026</footer>
+<script src="js/akses.js"></script><script src="js/sha.js"></script><script>
+try{const s=JSON.parse(localStorage.getItem('dl-login')||'null');if(!(s&&AKSES.includes(s.k)))location.replace('login.html')}catch(e){location.replace('login.html')}
+document.getElementById('keluar').onclick=()=>{try{localStorage.removeItem('dl-login')}catch(e){}location.href='index.html'};
+</script>
+</body></html>
