@@ -3,21 +3,21 @@
 try{const s=JSON.parse(localStorage.getItem('dl-login')||'null');ok=s&&s.k&&Date.now()-s.t<6048e5;n=s&&s.n}catch(e){}
 if(!ok){document.documentElement.style.display='none';location.replace('login.html')}window.NIM=n})();
 function keluar(){try{localStorage.removeItem('dl-login')}catch(e){}location.href='login.html'}
-const NAV=[['beranda','🏠 Beranda'],['materi','📖 Materi'],['kasus','🧩 Contoh Kasus'],['kuis','🎯 Kuis']];
+const NAV=[['beranda','🏠 Beranda','n1'],['materi','📖 Materi','n2'],['kasus','🧩 Contoh Kasus','n3'],['kuis','🎯 Kuis','n4']];
 const cur=(location.pathname.split('/').pop()||'index.html').replace('.html','');
-if(cur!=='index'){document.body.insertAdjacentHTML('afterbegin',`<header class="nav"><a class="brand" href="beranda.html">🗄️ DataLearn</a><button class="burger" aria-label="Buka menu" onclick="this.parentElement.classList.toggle('open')">☰</button><nav>${NAV.map(([h,t])=>`<a href="${h}.html" ${cur.startsWith(h)?'aria-current="page"':''}>${t}</a>`).join('')}</nav><button class="btn alt keluar" onclick="keluar()">🚪 Keluar</button></header>`);
+if(cur!=='index'){document.body.insertAdjacentHTML('afterbegin',`<header class="nav"><a class="brand" href="beranda.html"><img src="logo-utu.png" alt="Logo UTU">DataLearn</a><button class="burger" aria-label="Buka menu" onclick="this.parentElement.classList.toggle('open')">☰</button><nav>${NAV.map(([h,t,c])=>`<a class="${c}" href="${h}.html" ${cur.startsWith(h)?'aria-current="page"':''}>${t}</a>`).join('')}</nav><button class="btn alt keluar" onclick="keluar()">🚪 Keluar</button></header>`);
 document.body.insertAdjacentHTML('beforeend','<footer>Rosalia Amanda · Teknologi Informasi · Universitas Teuku Umar · 2026</footer>')}
 const $=id=>document.getElementById(id);
 const vis=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
-if($('babs'))$('babs').innerHTML=MATERI.map((b,i)=>{const d=vis('dl-bab'+(i+1)).length;return `<a class="kartu ${['','k2','k3'][i]}" href="materi-bab${i+1}.html"><span class="ik">${['🧱','🔗','⌨️'][i]}</span><h3>Bab ${i+1}: ${b.judul}</h3><p>${b.ringkas}</p><small>${d}/${b.poin.length} poin selesai${d==b.poin.length?' 🎉':''}</small><div class="mini"><i style="width:${d/b.poin.length*100}%"></i></div></a>`}).join('');
+if($('babs'))$('babs').innerHTML=MATERI.map((b,i)=>{const d=vis('dl-bab'+(i+1)).length;return `<a class="kartu ${['','k2','k3','k4'][i]}" href="materi-bab${i+1}.html"><span class="ik">${['🧱','🔗','⌨️','🧮'][i]}</span><h3>Bab ${i+1}: ${b.judul}</h3><p>${b.ringkas}</p><small>${d}/${b.poin.length} poin selesai${d==b.poin.length?' 🎉':''}</small><div class="mini"><i style="width:${d/b.poin.length*100}%"></i></div></a>`}).join('');
 const bab=+document.body.dataset.bab;
 if(bab){const KEY='dl-bab'+bab,B=MATERI[bab-1],P=B.poin,n=P.length;let i=0;
 const go=k=>{i=k;history.replaceState(null,'','#'+k);draw();scrollTo(0,0)};
 const h=location.hash.slice(1);i=h==='last'?n-1:Math.min(+h||0,n-1);
-const TOP=()=>`<a class="btn alt" style="display:block;text-align:center;margin-bottom:8px;padding:8px" href="materi.html">☰ Menu Materi</a><div style="display:flex;gap:6px;margin-bottom:8px">${[1,2,3].map(x=>`<a class="btn ${x==bab?'':'alt'}" style="flex:1;padding:6px;text-align:center" href="materi-bab${x}.html">Bab ${x}</a>`).join('')}</div>`;
+const TOP=()=>`<a class="btn alt" style="display:block;text-align:center;margin-bottom:8px;padding:8px" href="materi.html">☰ Menu Materi</a><div style="display:flex;gap:6px;margin-bottom:8px">${[1,2,3,4].map(x=>`<a class="btn ${x==bab?'':'alt'}" style="flex:1;padding:6px;text-align:center" href="materi-bab${x}.html">Bab ${x}</a>`).join('')}</div>`;
 function draw(){const v=vis(KEY);if(!v.includes(i)){v.push(i);try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}$('daftar').innerHTML=TOP()+P.map((p,k)=>`<button class="${k==i?'on':''}" data-k="${k}">${v.includes(k)&&k!=i?'✓':k+1}. ${p.t}</button>`).join('');
 const prev=i>0?`<button class="btn alt" data-k="${i-1}">← Sebelumnya</button>`:`<a class="btn alt" href="${bab>1?`materi-bab${bab-1}.html#last`:'materi.html'}">← ${bab>1?'Bab sebelumnya':'Daftar materi'}</a>`;
-const next=i<n-1?`<button class="btn" data-k="${i+1}">Selanjutnya →</button>`:`<a class="btn" href="${bab<3?`materi-bab${bab+1}.html`:'kasus.html'}">${bab<3?'Bab berikutnya':'Ke contoh kasus'} →</a>`;
+const next=i<n-1?`<button class="btn" data-k="${i+1}">Selanjutnya →</button>`:`<a class="btn" href="${bab<4?`materi-bab${bab+1}.html`:'kasus.html'}">${bab<4?'Bab berikutnya':'Ke contoh kasus'} →</a>`;
 $('isi').innerHTML=`<small>Bab ${bab}: ${B.judul} · poin ${i+1} dari ${n}</small><div class="bar"><i style="width:${(i+1)/n*100}%"></i></div><h2>${P[i].t}</h2>${P[i].h}<div class="navbtn">${prev}<a class="btn alt" href="materi.html">Menu Materi</a>${next}</div>`;
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(+b.dataset.k))}
 draw()}
