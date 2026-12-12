@@ -6,9 +6,9 @@
 <p id="pesan" role="alert"></p><button class="btn" type="submit" style="width:100%;border:0;cursor:pointer">Masuk 🚀</button></form>
 <small>NIM tidak bisa masuk? Pastikan kamu mahasiswa Teknologi Informasi dan NIM-nya diketik lengkap.</small></div></main>
 <footer>DataLearn TI-UTU · Rosalia Amanda · Teknologi Informasi · Universitas Teuku Umar · 2026</footer>
-<script src="js/akses.js"></script><script src="js/sha.js"></script><script>
+<script src="js/sha.js"></script><script src="js/akses.js"></script><script>
 const $=i=>document.getElementById(i);
-try{const s=JSON.parse(localStorage.getItem('dl-login')||'null');if(s&&AKSES.includes(s.k))location.replace('beranda.html')}catch(e){}
+try{localStorage.removeItem('dl-login')}catch(e){}
 $('f').onsubmit=e=>{e.preventDefault();const n=$('nim').value.trim(),k=kunci(n);
 if(AKSES.includes(k)){try{localStorage.setItem('dl-login',JSON.stringify({k,n,t:Date.now()}))}catch(x){}location.href='beranda.html'}
 else{$('pesan').textContent='NIM tidak terdaftar sebagai mahasiswa Teknologi Informasi. Periksa lagi ya.';$('nim').select()}};
