@@ -12,7 +12,7 @@ body{font:17px/1.7 "Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.2rem;text-decoration:none;margin-right:auto}
 .brand img{width:40px;height:40px;object-fit:contain}
 .nav nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav a.p,.nav button.p{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font:700 .95rem inherit;font-family:inherit;border:0;cursor:pointer;transition:transform .15s}
+.nav a.p,.nav button.p{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.95rem;font-family:inherit;border:0;cursor:pointer;transition:transform .15s}
 .nav .p:hover{transform:translateY(-2px)}
 .p.b1{background:var(--indigo);box-shadow:0 0 0 3px #C7D2FE}
 .p.b2{background:var(--teal)}.p.b3{background:var(--orange)}.p.b4{background:var(--pink)}.p.b5{background:var(--slate)}
@@ -59,12 +59,19 @@ footer{text-align:center;padding:18px;font-size:.85rem;color:#5a6196}
 
 <footer>DataLearn TI-UTU · Rosalia Amanda · Teknologi Informasi · Universitas Teuku Umar · 2026</footer>
 
+<script src="js/sha.js"></script>
 <script src="js/akses.js"></script>
 <script>
+/* Penjaga login: kalau belum login, kirim ke login.html */
+var masuk=false;
 try{
-  const s=JSON.parse(localStorage.getItem('dl-login')||'null');
-  if(!(s&&s.k&&AKSES.includes(s.k)))location.replace('login.html');
-}catch(e){location.replace('login.html')}
+  var s=JSON.parse(localStorage.getItem('dl-login')||'null');
+  masuk=!!(s&&s.k&&AKSES.includes(s.k));
+}catch(e){masuk=false}
+if(!masuk){
+  try{localStorage.removeItem('dl-login')}catch(e){}
+  location.replace('login.html');
+}
 function keluar(){
   try{localStorage.removeItem('dl-login')}catch(e){}
   location.href='login.html';
