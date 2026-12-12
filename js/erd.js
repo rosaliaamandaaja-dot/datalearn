@@ -39,7 +39,17 @@ baca:"Satu pelanggan membuat banyak pesanan (1:M). Satu pesanan berisi banyak pr
 e:[["Prodi",170,130],["Mahasiswa",610,130],["Mata Kuliah",610,430],["Dosen",170,430]],
 r:[["memiliki",390,130,"Prodi","1","Mahasiswa","M"],["mengambil",610,280,"Mahasiswa","M","Mata Kuliah","M"],["mengajar",390,430,"Dosen","1","Mata Kuliah","M"]],
 a:[["Prodi","kode_prodi",90,35,"pk"],["Prodi","nama_prodi",240,35],["Mahasiswa","nim",530,35,"pk"],["Mahasiswa","nama",660,35],["Mahasiswa","alamat",750,215],["mengambil","nilai",755,280],["Mata Kuliah","kode_mk",490,525,"pk"],["Mata Kuliah","nama_mk",620,525],["Mata Kuliah","sks",735,525],["Dosen","nidn",90,525,"pk"],["Dosen","nama",250,525]],
-baca:"Satu prodi memiliki banyak mahasiswa (1:M). Satu dosen mengajar banyak mata kuliah (1:M). Mahasiswa dan mata kuliah berelasi M:M, dengan atribut <b>nilai</b> pada relasi <b>mengambil</b>."}];
+baca:"Satu prodi memiliki banyak mahasiswa (1:M). Satu dosen mengajar banyak mata kuliah (1:M). Mahasiswa dan mata kuliah berelasi M:M, dengan atribut <b>nilai</b> pada relasi <b>mengambil</b>."},
+{w:780,h:340,label:"ERD Rumah Sakit: Pasien diperiksa Dokter, banyak ke banyak",
+e:[["Pasien",165,170],["Dokter",615,170]],
+r:[["diperiksa",390,170,"Pasien","M","Dokter","M"]],
+a:[["Pasien","id_pasien",75,55,"pk"],["Pasien","nama",215,45],["Pasien","tgl_lahir",70,290],["Pasien","alamat",215,290],["diperiksa","tanggal",330,290],["diperiksa","diagnosis",450,290],["Dokter","id_dokter",565,45,"pk"],["Dokter","nama",700,55],["Dokter","spesialis",685,290]],
+baca:"Satu pasien bisa diperiksa banyak dokter, dan satu dokter memeriksa banyak pasien (M:M). <b>tanggal</b> dan <b>diagnosis</b> menempel pada relasi <b>diperiksa</b>."},
+{w:1000,h:340,min:760,label:"ERD Rental Mobil: Pelanggan melakukan Sewa, Mobil disewa dalam Sewa",
+e:[["Pelanggan",100,170],["Sewa",480,170],["Mobil",880,170]],
+r:[["melakukan",290,170,"Pelanggan","1","Sewa","M"],["disewa dalam",680,170,"Mobil","1","Sewa","M"]],
+a:[["Pelanggan","id_pelanggan",70,55,"pk"],["Pelanggan","nama",205,55],["Pelanggan","no_hp",100,290],["Sewa","id_sewa",440,55,"pk"],["Sewa","tgl_sewa",440,290],["Sewa","tgl_kembali",585,290],["Mobil","id_mobil",800,55,"pk"],["Mobil","merek",930,55],["Mobil","plat",800,290],["Mobil","tarif_harian",925,290]],
+baca:"Satu pelanggan melakukan banyak sewa (1:M). Satu mobil bisa muncul di banyak sewa (1:M). Setiap sewa hanya milik satu pelanggan dan satu mobil."}];
 
 const gambarKasus=i=>{const d=ERD_KASUS[i];return ERD.bingkai(ERD.buat(d),d.baca)+LEGENDA};
 KASUS[2].a="Prodi: kode_prodi (PK), nama_prodi. Mahasiswa: nim (PK), nama, alamat. Dosen: nidn (PK), nama. Mata Kuliah: kode_mk (PK), nama_mk, sks.";
